@@ -1,8 +1,3 @@
-// Package solver calcule la liste d'instructions qui trie la pile a.
-//
-//   - jusqu'à 7 nombres : recherche en largeur (BFS), on obtient le minimum exact ;
-//   - au-delà : algorithme glouton "coût minimum" (on déplace à chaque fois
-//     l'élément le moins cher à placer), puis on simplifie la liste obtenue.
 package solver
 
 import (
@@ -11,10 +6,8 @@ import (
 	"push-swap/internal/stack"
 )
 
-// Seuil en dessous duquel on fait une recherche exhaustive.
 const bfsLimit = 7
 
-// Solve renvoie les instructions qui trient values (values[0] = sommet de a).
 func Solve(values []int) []string {
 	if len(values) < 2 || stack.IsAscending(values) {
 		return nil
@@ -24,7 +17,6 @@ func Solve(values []int) []string {
 		return bfs(ranks)
 	}
 
-	// On essaie plusieurs variantes et on garde la plus courte.
 	var best []string
 	for keep := 3; keep <= 5; keep++ {
 		for first := 1; first <= 2; first++ {
@@ -37,7 +29,6 @@ func Solve(values []int) []string {
 	return best
 }
 
-// normalize remplace chaque valeur par son rang (0 = plus petite valeur).
 func normalize(values []int) []int {
 	sorted := make([]int, len(values))
 	copy(sorted, values)
@@ -53,11 +44,8 @@ func normalize(values []int) []int {
 	return ranks
 }
 
-// ---------- Petites listes : BFS ----------
-
 var allOps = []string{"sa", "sb", "ss", "pa", "pb", "ra", "rb", "rr", "rra", "rrb", "rrr"}
 
-// inverse de chaque instruction, pour ne pas annuler le coup précédent.
 var inverse = map[string]string{
 	"sa": "sa", "sb": "sb", "ss": "ss",
 	"pa": "pb", "pb": "pa",
@@ -70,7 +58,6 @@ type node struct {
 	op     string
 }
 
-// key encode l'état des deux piles en chaîne (les rangs tiennent sur un octet).
 func key(s *stack.Stacks) string {
 	b := make([]byte, 0, len(s.A)+len(s.B)+1)
 	for _, v := range s.A {
@@ -115,7 +102,6 @@ func bfs(ranks []int) []string {
 	return nil
 }
 
-// path remonte les parents pour reconstruire la liste d'instructions.
 func path(nodes []node, i int) []string {
 	var ops []string
 	for ; nodes[i].parent != -1; i = nodes[i].parent {
@@ -127,9 +113,6 @@ func path(nodes []node, i int) []string {
 	return ops
 }
 
-// ---------- Grandes listes : glouton coût minimum ----------
-
-// sorter garde l'état des piles et la liste des instructions jouées.
 type sorter struct {
 	s   *stack.Stacks
 	ops []string
@@ -142,13 +125,6 @@ func (t *sorter) do(op string, times int) {
 	}
 }
 
-// greedy :
-//  1. pousse `first` éléments dans b ;
-//  2. tant que a contient plus de `keep` éléments, pousse dans b l'élément
-//     le moins cher, b restant triée par ordre décroissant (en rotation) ;
-//  3. trie les éléments restants dans a (BFS, au plus 5 éléments) ;
-//  4. remet chaque élément de b dans a au bon endroit, toujours le moins cher ;
-//  5. fait tourner a pour mettre le minimum au sommet.
 func greedy(ranks []int, keep, first int) []string {
 	t := &sorter{s: stack.New(ranks)}
 
@@ -175,11 +151,8 @@ func greedy(ranks []int, keep, first int) []string {
 	return t.ops
 }
 
-// sortRemainingA met a dans l'ordre (à une rotation près) en n'utilisant
-// que sa, ra et rra, pour ne pas toucher b. Recherche en largeur : a contient
-// au plus 5 éléments ici, donc très peu d'états.
 func (t *sorter) sortRemainingA() {
-	start := normalize(t.s.A) // rangs 0..4 : tiennent sur un octet dans key()
+	start := normalize(t.s.A)
 	if isRotatedSorted(start) {
 		return
 	}
@@ -213,8 +186,6 @@ func (t *sorter) sortRemainingA() {
 	}
 }
 
-// targetInB : index de l'élément de b sous lequel x doit être placé
-// (le plus grand élément plus petit que x, sinon le maximum de b).
 func targetInB(b []int, x int) int {
 	best := -1
 	for i, v := range b {
@@ -228,8 +199,6 @@ func targetInB(b []int, x int) int {
 	return best
 }
 
-// targetInA : index de l'élément de a au-dessus duquel x doit être placé
-// (le plus petit élément plus grand que x, sinon le minimum de a).
 func targetInA(a []int, x int) int {
 	best := -1
 	for i, v := range a {
@@ -243,11 +212,10 @@ func targetInA(a []int, x int) int {
 	return best
 }
 
-// move décrit comment amener un élément et sa cible au sommet de leur pile.
 type move struct {
-	srcUp, srcDown int // rotations de la pile source
-	dstUp, dstDown int // rotations de la pile destination
-	mode           int // 0: up/up, 1: down/down, 2: up/down, 3: down/up
+	srcUp, srcDown int
+	dstUp, dstDown int
+	mode           int
 	cost           int
 }
 
@@ -271,8 +239,6 @@ func newMove(i, srcLen, j, dstLen int) move {
 	return m
 }
 
-// moveCheapest choisit l'élément de src le moins cher à placer dans dst,
-// fait les rotations nécessaires puis le pousse. from vaut "a" ou "b".
 func (t *sorter) moveCheapest(src, dst []int, target func([]int, int) int, from string) {
 	var best move
 	for i, x := range src {
@@ -315,7 +281,6 @@ func (t *sorter) moveCheapest(src, dst []int, target func([]int, int) int, from 
 	t.do(push, 1)
 }
 
-// isRotatedSorted : a est triée à une rotation près.
 func isRotatedSorted(a []int) bool {
 	breaks := 0
 	for i := range a {
@@ -346,11 +311,6 @@ func indexOfMax(s []int) int {
 	return idx
 }
 
-// ---------- Simplification de la liste ----------
-
-// optimize applique des simplifications jusqu'à ce que plus rien ne change :
-// deux instructions qui s'annulent sont supprimées (ra/rra, pa/pb...),
-// et ra+rb, rra+rrb, sa+sb sont fusionnés en rr, rrr, ss.
 func optimize(ops []string) []string {
 	merge := map[[2]string]string{
 		{"ra", "rb"}: "rr", {"rb", "ra"}: "rr",
