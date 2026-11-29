@@ -1,5 +1,3 @@
-// checker lit des instructions sur l'entrée standard, les exécute sur la pile
-// donnée en argument et affiche OK si la pile est triée, KO sinon.
 package main
 
 import (
@@ -39,9 +37,6 @@ func main() {
 	}
 }
 
-// readInstructions lit une instruction par ligne. Les lignes vides sont
-// ignorées (ex : le "\n" final ajouté par echo), toute autre ligne doit
-// être une instruction exacte, sans espace autour.
 func readInstructions(sc *bufio.Scanner) ([]string, error) {
 	var ops []string
 	for sc.Scan() {
