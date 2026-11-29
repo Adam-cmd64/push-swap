@@ -1,24 +1,18 @@
-// Package stack contient les deux piles a et b et les 11 instructions.
-//
-// Chaque pile est un slice : l'index 0 est le sommet de la pile.
 package stack
 
 import "fmt"
 
-// Stacks regroupe les piles a et b.
 type Stacks struct {
 	A []int
 	B []int
 }
 
-// New crée les piles avec les valeurs dans a (la première valeur au sommet).
 func New(values []int) *Stacks {
 	a := make([]int, len(values))
 	copy(a, values)
 	return &Stacks{A: a, B: []int{}}
 }
 
-// Liste des instructions valides.
 var validOps = map[string]bool{
 	"pa": true, "pb": true,
 	"sa": true, "sb": true, "ss": true,
@@ -26,13 +20,10 @@ var validOps = map[string]bool{
 	"rra": true, "rrb": true, "rrr": true,
 }
 
-// IsValidOp indique si op est une instruction connue.
 func IsValidOp(op string) bool {
 	return validOps[op]
 }
 
-// Exec exécute une instruction. Une instruction inconnue renvoie une erreur.
-// Une instruction impossible (ex : pa avec b vide) ne fait rien.
 func (s *Stacks) Exec(op string) error {
 	switch op {
 	case "pa":
@@ -66,12 +57,10 @@ func (s *Stacks) Exec(op string) error {
 	return nil
 }
 
-// IsSorted renvoie vrai si a est triée par ordre croissant et b est vide.
 func (s *Stacks) IsSorted() bool {
 	return len(s.B) == 0 && IsAscending(s.A)
 }
 
-// IsAscending renvoie vrai si les valeurs sont dans l'ordre croissant.
 func IsAscending(values []int) bool {
 	for i := 1; i < len(values); i++ {
 		if values[i-1] > values[i] {
@@ -81,7 +70,6 @@ func IsAscending(values []int) bool {
 	return true
 }
 
-// push déplace le sommet de from vers le sommet de to.
 func push(from, to []int) ([]int, []int) {
 	if len(from) == 0 {
 		return from, to
@@ -92,7 +80,6 @@ func push(from, to []int) ([]int, []int) {
 	return from, to
 }
 
-// swap échange les deux premiers éléments.
 func swap(s []int) {
 	if len(s) < 2 {
 		return
@@ -100,7 +87,6 @@ func swap(s []int) {
 	s[0], s[1] = s[1], s[0]
 }
 
-// rotate : le premier élément devient le dernier.
 func rotate(s []int) {
 	if len(s) < 2 {
 		return
@@ -110,7 +96,6 @@ func rotate(s []int) {
 	s[len(s)-1] = first
 }
 
-// reverseRotate : le dernier élément devient le premier.
 func reverseRotate(s []int) {
 	if len(s) < 2 {
 		return
