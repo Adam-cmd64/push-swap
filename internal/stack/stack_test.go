@@ -5,7 +5,6 @@ import (
 	"testing"
 )
 
-// Reprend l'exemple du sujet, étape par étape.
 func TestExampleFromSubject(t *testing.T) {
 	s := New([]int{2, 1, 3, 6, 8, 5})
 
@@ -52,7 +51,7 @@ func TestOperations(t *testing.T) {
 		{"rra", []int{1, 2, 3}, []int{}, []int{3, 1, 2}, []int{}},
 		{"rrb", []int{}, []int{1, 2, 3}, []int{}, []int{3, 1, 2}},
 		{"rrr", []int{1, 2, 3}, []int{4, 5, 6}, []int{3, 1, 2}, []int{6, 4, 5}},
-		// Instructions sans effet sur des piles trop petites
+
 		{"pa", []int{1}, []int{}, []int{1}, []int{}},
 		{"sa", []int{1}, []int{}, []int{1}, []int{}},
 		{"ra", []int{}, []int{}, []int{}, []int{}},
