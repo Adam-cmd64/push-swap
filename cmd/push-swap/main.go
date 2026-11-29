@@ -1,4 +1,3 @@
-// push-swap affiche la liste d'instructions qui trie les entiers reçus.
 package main
 
 import (
