@@ -1,6 +1,6 @@
 # push-swap
 
-Projet Go — Ynov Campus, Bachelor 1 Cybersécurité.
+Projet Go, Ynov Campus, Bachelor 1 Cybersécurité.
 
 Deux programmes qui trient une liste d'entiers à l'aide de deux piles (`a` et `b`) et d'un jeu de 11 instructions :
 
@@ -57,9 +57,9 @@ Les nombres peuvent être donnés en une seule chaîne (`"3 2 1"`) ou en plusieu
 
 `Error` est affiché sur la sortie d'erreur (code de retour 1) quand :
 
-- un argument n'est pas un entier (`one`, `2.5`, nombre trop grand…) ;
+- un argument n'est pas un entier (`one`, `2.5`, nombre trop grand...) ;
 - un nombre apparaît deux fois ;
-- *(checker)* une instruction n'existe pas ou est mal écrite (`SA`, ` sa`, `rrrr`…).
+- *(checker)* une instruction n'existe pas ou est mal écrite (`SA`, ` sa`, `rrrr`...).
 
 Sans argument, les deux programmes n'affichent rien.
 
@@ -67,9 +67,9 @@ Sans argument, les deux programmes n'affichent rien.
 
 Les valeurs sont d'abord remplacées par leur rang (0 pour la plus petite), ce qui simplifie les comparaisons.
 
-**Jusqu'à 7 nombres** — recherche en largeur (BFS) sur tous les états possibles des deux piles. Le premier état trié trouvé donne la solution la plus courte possible. Avec 7 nombres il y a au plus 7! × 8 = 40 320 états, donc c'est instantané.
+**Jusqu'à 7 nombres :** recherche en largeur (BFS) sur tous les états possibles des deux piles. Le premier état trié trouvé donne la solution la plus courte possible. Avec 7 nombres il y a au plus 7! × 8 = 40 320 états, donc c'est instantané.
 
-**Au-delà** — algorithme glouton par coût minimum :
+**Au-delà :** algorithme glouton par coût minimum :
 
 1. on pousse un ou deux éléments dans `b` ;
 2. tant que `a` contient plus de 3 à 5 éléments, on calcule pour chaque élément de `a` le nombre de rotations nécessaires pour l'amener au sommet **et** placer `b` au bon endroit (`b` reste triée en ordre décroissant). Les rotations des deux piles dans le même sens sont combinées (`rr`, `rrr`). On pousse l'élément le moins cher ;
