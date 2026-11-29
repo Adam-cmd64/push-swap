@@ -7,7 +7,6 @@ import (
 	"push-swap/internal/stack"
 )
 
-// run applique ops sur values et indique si le résultat est trié.
 func run(values []int, ops []string) bool {
 	s := stack.New(values)
 	for _, op := range ops {
@@ -21,7 +20,7 @@ func run(values []int, ops []string) bool {
 func randomList(r *rand.Rand, n int) []int {
 	values := r.Perm(n * 10)[:n]
 	for i := range values {
-		values[i] -= n * 5 // quelques négatifs
+		values[i] -= n * 5
 	}
 	return values
 }
